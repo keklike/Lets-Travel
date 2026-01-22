@@ -149,7 +149,7 @@ def ai():
             model = genai.GenerativeModel("gemini-2.5-flash-lite")
             prompt_yerler = f"""
             Sen {st.session_state.city} şehrini çok iyi bilen bir rehbersin.
-            Mutlaka görülmesi gereken en az 30 yeri listele. Çok derin bir kültüre ve geçmişe sahipse gezilecek yerleri insiyatif alarak artırabilirsin.
+            Mutlaka görülmesi gereken en az 10 yeri listele. Çok derin bir kültüre ve geçmişe sahipse gezilecek yerleri insiyatif alarak artırabilirsin.(Maximum 20 olacak şekilde.)
             KURAL: Yerlerin arasına sadece NOKTALI VİRGÜL (;) koy. Yerler dışında herhangi bir yazı veya herhangi bir cevap yazma.
             Sadece yerler ve ; istiyoruz.
             """
@@ -217,5 +217,6 @@ with ROOT.container():
         ai()
     elif st.session_state.page=="final":
         final()
+
 
 
